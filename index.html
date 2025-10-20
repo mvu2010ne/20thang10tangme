@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Món Quà 20/10 Tặng Mẹ Yêu 💖</title> 
+    <style>
+        /* --- CSS NỀN VÀ TRANG TRÍ --- */
+        body {
+            /* Đổi tông màu ấm áp, nhẹ nhàng hơn (hồng/tím nhạt) */
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(to right top, #fce4ec, #f8bbd0, #f48fb1); 
+            color: #4a148c;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        #container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            opacity: 0; 
+            transition: opacity 2s;
+        }
+
+        h1 {
+            color: #880e4f; /* Màu tím đậm */
+            font-size: 2.5em;
+            text-shadow: 1px 1px 3px #f48fb1;
+            margin-bottom: 20px;
+        }
+
+        /* --- PHẦN HỎI NHẠC --- */
+        #music-question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px dashed #e91e63; /* Đổi màu viền */
+            border-radius: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #btn-yes { background-color: #f06292; color: white; } /* Hồng đậm */
+        #btn-yes:hover { background-color: #e91e63; }
+        #btn-no { background-color: #f8bbd0; color: #4a148c; } /* Hồng nhạt */
+        #btn-no:hover { background-color: #f48fb1; }
+
+        #content { display: none; }
+
+        /* Khung chữ nhật cho thư */
+        #letter-box {
+            background-color: #fce4ec; /* Màu nền thư thay đổi */
+            border: 1px solid #f48fb1;
+            padding: 25px;
+            text-align: left;
+            border-radius: 10px;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1);
+            white-space: pre-wrap;
+            min-height: 250px;
+            margin-top: 20px;
+        }
+
+        /* --- BÓNG BAY VÀ BÁNH KEM --- */
+        .balloon {
+            width: 40px; height: 50px; background: #f06292; /* Đổi màu bóng bay */
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute; bottom: -100px; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2);
+            opacity: 0; animation: float 10s ease-in-out infinite; z-index: 10;
+        }
+        .balloon::before {
+            content: ''; position: absolute; bottom: -10px; left: 50%;
+            transform: translateX(-50%); width: 0; height: 0; border-style: solid;
+            border-width: 0 5px 10px 5px; border-color: transparent transparent var(--balloon-color) transparent;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0.8; }
+            100% { transform: translateY(-120vh); opacity: 0; }
+        }
+
+        /* Bánh kem CSS Art */
+        #cake {
+            margin: 40px auto 20px; display: none; width: 250px; height: 200px; position: relative;
+        }
+        .layer { position: absolute; width: 100%; border-radius: 50%; }
+        .bottom { height: 80px; background: #f8bbd0; top: 120px; box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2); }
+        .middle { height: 60px; background: #fce4ec; top: 60px; z-index: 1; }
+        .top { height: 40px; background: #f48fb1; top: 20px; z-index: 2; }
+        .icing { height: 20px; background: #ffffff; top: 10px; z-index: 3; border-radius: 50%; }
+        .candle { position: absolute; width: 5px; height: 20px; background: #e91e63; top: -10px; left: 50%; transform: translateX(-50%); z-index: 4; border-radius: 2px; }
+        .flame { position: absolute; width: 6px; height: 8px; background: orange; border-radius: 50%; top: -18px; left: 50%; transform: translateX(-50%); z-index: 5; box-shadow: 0 0 5px yellow; }
+        .message { position: absolute; top: 60px; width: 100%; text-align: center; font-weight: bold; color: #880e4f; font-size: 0.8em; z-index: 5; }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" loop>
+        <source src="chill.mp3" type="audio/mp3">
+        Trình duyệt của bạn không hỗ trợ audio.
+    </audio>
+
+    <div id="music-question">
+        <h2>💖 Mẹ yêu, con có thể bật một bản nhạc nhẹ nhàng không ạ? 💖</h2>
+        <button id="btn-yes" class="btn">Yes! 🎶</button>
+        <button id="btn-no" class="btn">No🤫</button>
+    </div>
+    <div id="container">
+        <h1 id="main-title">💌 CHÚC MỪNG NGÀY PHỤ NỮ VIỆT NAM 20 THÁNG 10 (CHO NGƯỜI PHỤ NỮ TUYỆT VỜI NHẤT) 💌</h1>
+        
+        <div id="content">
+            <h2 style="color: #880e4f;">1: Lời Giới Thiệu</h2>
+            <p id="intro-text" style="font-style: italic; font-size: 1.1em;"></p>
+            
+            <h2 style="color: #880e4f;">2: Bức Thư Tôn Vinh Mẹ</h2>
+            <div id="letter-box">
+                <p id="typing-letter">Đang soạn lời chúc...</p>
+            </div>
+            
+            <h2 id="final-step" style="color: #880e4f; margin-top: 30px; display: none;">3: Món Quà Bất Ngờ!</h2>
+
+            <div id="balloon-area" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;">
+            </div>
+
+            <div id="cake">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="icing"></div>
+                <div class="top layer"><div class="message">CHÚC MỪNG 20/10</div></div>
+                <div class="middle layer"></div>
+                <div class="bottom layer"></div>
+            </div>
+
+            <p id="closing-message" style="font-size: 1.2em; font-weight: bold; margin-top: 30px; display: none; color: #880e4f;">
+                Con chúc Mẹ luôn thật nhiều sức khỏe, nụ cười rạng rỡ và hạnh phúc bên gia đình!
+                <br>
+                Con yêu Mẹ rất nhiều! ❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Nội dung thư (Đã sửa để tặng Mẹ)
+        const letterContent = `
+Gửi Mẹ yêu quý của con!
+
+Ngày 20/10, Ngày Phụ Nữ Việt Nam lại đến, đây là dịp để con bày tỏ lòng biết ơn sâu sắc nhất đến người phụ nữ tuyệt vời nhất trong cuộc đời con.
+
+Mẹ không chỉ là người sinh thành, nuôi dưỡng mà còn là người bạn, người thầy đầu tiên và vĩ đại nhất của con. Tình yêu thương vô bờ, sự hy sinh thầm lặng và những lời khuyên chân thành của Mẹ đã là hành trang quý giá nhất trên mọi bước đường con đi.
+
+Cảm ơn Mẹ vì tất cả những bữa cơm ngon, những đêm thức trắng lo lắng và những nụ cười hiền hậu đã tiếp thêm sức mạnh cho con.
+
+Con kính chúc Mẹ luôn dồi dào sức khỏe, giữ mãi nụ cười thật tươi và mãi là chỗ dựa vững chắc cho cả gia đình mình. Mẹ hãy luôn sống vui vẻ, hạnh phúc nhé!
+
+Con yêu Mẹ rất nhiều!
+
+Con của Mẹ: Hoàng Thị Loan
+`;
+
+        const music = document.getElementById('bg-music');
+        const container = document.getElementById('container');
+        const content = document.getElementById('content');
+        const introText = document.getElementById('intro-text');
+        const typingLetter = document.getElementById('typing-letter');
+        const finalStep = document.getElementById('final-step');
+        const cakeElement = document.getElementById('cake');
+        const closingMessage = document.getElementById('closing-message');
+        const musicQuestion = document.getElementById('music-question');
+        const balloonArea = document.getElementById('balloon-area');
+
+        // Hàm gõ chữ tự động
+        function typeWriter(text, element, speed) {
+            let i = 0;
+            return new Promise(resolve => {
+                function typing() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typing, speed);
+                    } else {
+                        resolve();
+                    }
+                }
+                typing();
+            });
+        }
+
+        // Hiệu ứng bóng bay
+        function startBalloonAnimation() {
+            // Đổi màu bóng bay phù hợp với tông màu hồng/tím
+            const colors = ['#e91e63', '#f06292', '#f48fb1', '#ffc1e3', '#ff80ab'];
+            
+            for (let i = 0; i < 15; i++) { 
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                
+                const randomLeft = Math.random() * 80 + 10;
+                balloon.style.left = randomLeft + '%';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.background = color;
+                balloon.style.setProperty('--balloon-color', color);
+                
+                const randomDelay = Math.random() * 5; 
+                balloon.style.animationDelay = randomDelay + 's';
+                
+                balloonArea.appendChild(balloon);
+            }
+        }
+
+
+        // BẮT ĐẦU CHƯƠNG TRÌNH CHÍNH
+        function startGift(playMusic) {
+            // Ẩn câu hỏi và hiện nội dung chính
+            musicQuestion.style.display = 'none';
+            container.style.opacity = '1';
+            content.style.display = 'block';
+
+            // 1. PHÁT NHẠC & GIỚI THIỆU
+            let intro = "";
+            if (playMusic) {
+                try {
+                    music.play(); 
+                } catch (e) {
+                    console.error("Không thể phát nhạc 'chill.mp3'. Hãy kiểm tra tên file và đường dẫn.");
+                }
+                intro = "🔊 Tuyệt vời! Con xin gửi đến Mẹ một bản nhạc nhẹ nhàng...";
+            } else {
+                intro = "🤫 Dạ vâng! Con hiểu rồi, để dành sự bất ngờ. Chào mừng Mẹ đến với món quà nhỏ này!";
+            }
+
+            typeWriter(intro, introText, 50)
+            .then(() => {
+                typingLetter.textContent = ''; 
+                return new Promise(resolve => setTimeout(resolve, 1000));
+            })
+            // 2. GÕ THƯ TẶNG MẸ TỰ ĐỘNG
+            .then(() => typeWriter(letterContent, typingLetter, 25))
+            .then(() => {
+                return new Promise(resolve => setTimeout(resolve, 2000)); 
+            })
+            // 3. HIỆU ỨNG CUỐI: BÓNG BAY & BÁNH KEM
+            .then(() => {
+                finalStep.textContent = "3: BÓNG BAY VÀ BÁNH KEM CHÚC MỪNG!";
+                finalStep.style.display = 'block';
+                
+                // Thả bóng bay
+                startBalloonAnimation();
+
+                // Hiện bánh kem
+                cakeElement.style.display = 'block';
+                
+                // Lời nhắn cuối
+                closingMessage.style.display = 'block';
+            });
+        }
+
+        // --- SỰ KIỆN TƯƠNG TÁC ---
+        document.getElementById('btn-yes').addEventListener('click', () => {
+            startGift(true);
+        });
+
+        document.getElementById('btn-no').addEventListener('click', () => {
+            startGift(false);
+        });
+
+    </script>
+</body>
+</html>
